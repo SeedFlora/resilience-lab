@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  app:
+    build: ./app
+    container_name: resilience-app
+    ports:
+      - "8080:8080"
+    # supaya bisa di-scale jadi banyak replica
+    deploy:
+      replicas: 1
+    # restart policy simple (simulasi recovery)
+    restart: always
+
+  loadtest:
+    image: grafana/k6
+    container_name: resilience-k6
+    working_dir: /scripts
+    volumes:
+      - ./loadtest:/scripts
+    # default command akan kita override waktu run
+    entrypoint: ["k6"]
+
+  # OPTIONAL: chaos net (pumba) untuk network delay
+  # akan dipanggil manual, tidak auto start
+  pumba:
+    image: gaiaadm/pumba
+    container_name: resilience-pumba
+    # akses ke docker daemon host (untuk mengontrol container lain)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    entrypoint: ["tail", "-f", "/dev/null"]
+    # tidak perlu exposed port

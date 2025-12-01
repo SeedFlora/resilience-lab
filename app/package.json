@@ -1,0 +1,12 @@
+{
+  "name": "resilience-lab-app",
+  "version": "1.0.0",
+  "description": "Simple web API for resilience & autoscaling lab",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}
